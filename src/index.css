@@ -258,6 +258,19 @@ body {
   border-radius: 8px;
 }
 
+.toolbar-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--border-light);
+  margin: 0 var(--space-sm);
+}
+
+.file-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
 .zoom-control span {
   font-size: 0.875rem;
   font-weight: 500;

@@ -1,6 +1,9 @@
-import { Printer, Download, ZoomIn, ZoomOut, RotateCcw } from 'lucide-react';
+import { useRef } from 'react';
+import { Printer, Download, ZoomIn, ZoomOut, RotateCcw, Save, FolderOpen, RefreshCw } from 'lucide-react';
 
-export default function Toolbar({ zoom, setZoom }) {
+export default function Toolbar({ zoom, setZoom, onSave, onLoad, onReset }) {
+  const fileInputRef = useRef(null);
+
   const handlePrint = () => {
     window.print();
   };
@@ -14,7 +17,11 @@ export default function Toolbar({ zoom, setZoom }) {
   };
 
   const handleResetZoom = () => {
-    setZoom(0.75);
+    setZoom(0.85);
+  };
+
+  const handleLoadClick = () => {
+    fileInputRef.current?.click();
   };
 
   return (
@@ -30,6 +37,30 @@ export default function Toolbar({ zoom, setZoom }) {
           </button>
           <button className="btn btn-icon btn-ghost" onClick={handleResetZoom} title="Reset Zoom">
             <RotateCcw size={14} />
+          </button>
+        </div>
+
+        <div className="toolbar-divider" />
+
+        {/* Save/Load Controls */}
+        <div className="file-controls">
+          <button className="btn btn-ghost" onClick={onSave} title="Save to file">
+            <Save size={16} />
+            Save
+          </button>
+          <button className="btn btn-ghost" onClick={handleLoadClick} title="Load from file">
+            <FolderOpen size={16} />
+            Load
+          </button>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".dat,.json"
+            onChange={onLoad}
+            style={{ display: 'none' }}
+          />
+          <button className="btn btn-ghost" onClick={onReset} title="Reset to defaults">
+            <RefreshCw size={16} />
           </button>
         </div>
       </div>
