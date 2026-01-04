@@ -1,0 +1,988 @@
+/* ===== CSS Variables & Design System ===== */
+:root {
+  /* Colors - Dark Theme Sidebar */
+  --sidebar-bg: #0f0f14;
+  --sidebar-border: #1a1a24;
+  --sidebar-text: #a0a0b0;
+  --sidebar-text-muted: #5a5a6a;
+  
+  /* Colors - Light Theme Invoice */
+  --page-bg: #f5f5f7;
+  --paper-bg: #ffffff;
+  --paper-shadow: 0 4px 24px rgba(0, 0, 0, 0.12), 0 1px 4px rgba(0, 0, 0, 0.08);
+  
+  /* Accent Colors */
+  --accent-primary: #6366f1;
+  --accent-primary-hover: #5457e8;
+  --accent-success: #22c55e;
+  --accent-danger: #ef4444;
+  
+  /* Text Colors */
+  --text-primary: #1a1a2e;
+  --text-secondary: #4a4a5a;
+  --text-muted: #8888a0;
+  
+  /* Border & Dividers */
+  --border-light: #e0e0e8;
+  --border-focus: #6366f1;
+  
+  /* Letter Page Dimensions (8.5" x 11" ratio) */
+  --letter-width: 816px;
+  --letter-height: 1056px;
+  --letter-padding: 48px;
+  
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+}
+
+/* ===== Reset & Base Styles ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--page-bg);
+  color: var(--text-primary);
+  line-height: 1.5;
+  overflow: hidden;
+}
+
+#root {
+  height: 100vh;
+  display: flex;
+}
+
+/* ===== Layout ===== */
+.app-container {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 280px;
+  min-width: 280px;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--sidebar-border);
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-lg);
+  gap: var(--space-lg);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.sidebar:hover {
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 3px;
+}
+
+.sidebar:hover::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--sidebar-border);
+}
+
+.sidebar-header h1 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+.sidebar-header .logo {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--accent-primary), #8b5cf6);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.sidebar-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.sidebar-section label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--sidebar-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Sidebar Inputs */
+.sidebar-input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--sidebar-border);
+  border-radius: 8px;
+  padding: var(--space-sm) var(--space-md);
+  color: #fff;
+  font-size: 0.875rem;
+  transition: all var(--transition-fast);
+}
+
+.sidebar-input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-input::placeholder {
+  color: var(--sidebar-text-muted);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-primary), #8b5cf6);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--sidebar-text);
+  border: 1px solid var(--sidebar-border);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+
+.btn-icon {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 6px;
+}
+
+/* ===== Preview Area ===== */
+.preview-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.preview-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  background: #fff;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.preview-toolbar-left,
+.preview-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.zoom-control {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--page-bg);
+  padding: var(--space-xs);
+  border-radius: 8px;
+}
+
+.zoom-control span {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  min-width: 48px;
+  text-align: center;
+}
+
+.preview-canvas {
+  flex: 1;
+  overflow: auto;
+  padding: var(--space-xl);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* ===== Letter Page ===== */
+.letter-page {
+  width: var(--letter-width);
+  min-height: var(--letter-height);
+  background: var(--paper-bg);
+  box-shadow: var(--paper-shadow);
+  border-radius: 4px;
+  padding: var(--letter-padding);
+  position: relative;
+  transform-origin: top center;
+}
+
+/* ===== Invoice Header ===== */
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-lg);
+  border-bottom: 2px solid var(--border-light);
+  flex-wrap: wrap;
+}
+
+.invoice-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-lg);
+  border-bottom: 2px solid var(--border-light);
+}
+
+.company-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  flex: 1;
+  min-width: 200px;
+}
+
+.company-logo {
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, var(--accent-primary), #8b5cf6);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  margin-bottom: var(--space-sm);
+}
+
+.company-logo:hover {
+  transform: scale(1.05);
+}
+
+.company-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.company-details {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.invoice-meta {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.invoice-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  letter-spacing: -0.02em;
+}
+
+.invoice-number,
+.invoice-date {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.invoice-number span,
+.invoice-date span {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* ===== Billing Info ===== */
+.billing-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-xl);
+  margin-bottom: var(--space-xl);
+}
+
+.billing-section:empty {
+  display: none;
+}
+
+.billing-box h3 {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-sm);
+}
+
+.billing-box p {
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+  line-height: 1.7;
+}
+
+/* ===== Invoice Table ===== */
+.invoice-table-container {
+  margin-bottom: var(--space-xl);
+}
+
+.invoice-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.invoice-table th {
+  background: var(--page-bg);
+  padding: var(--space-md);
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid var(--border-light);
+}
+
+.invoice-table th:last-child,
+.invoice-table td:last-child {
+  text-align: right;
+}
+
+.invoice-table th.align-right,
+.invoice-table td.align-right {
+  text-align: right;
+}
+
+.invoice-table th.align-center,
+.invoice-table td.align-center {
+  text-align: center;
+}
+
+.invoice-table td {
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--border-light);
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+}
+
+.invoice-table tr:hover {
+  background: rgba(99, 102, 241, 0.03);
+}
+
+.invoice-table tr.sortable-row {
+  cursor: grab;
+  transition: all var(--transition-fast);
+}
+
+.invoice-table tr.sortable-row:active {
+  cursor: grabbing;
+}
+
+.invoice-table tr.dragging {
+  background: rgba(99, 102, 241, 0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.drag-handle {
+  opacity: 0.3;
+  cursor: grab;
+  transition: opacity var(--transition-fast);
+}
+
+.sortable-row:hover .drag-handle {
+  opacity: 0.6;
+}
+
+.drag-handle:hover {
+  opacity: 1 !important;
+}
+
+.add-row-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background: transparent;
+  border: 1px dashed var(--border-light);
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  width: 100%;
+}
+
+.add-row-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: rgba(99, 102, 241, 0.05);
+}
+
+/* ===== Invoice Totals ===== */
+.invoice-totals {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--space-xl);
+}
+
+.totals-box {
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.totals-row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-sm) 0;
+  font-size: 0.9375rem;
+}
+
+.totals-row span:first-child {
+  color: var(--text-secondary);
+}
+
+.totals-row span:last-child {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.totals-row.total {
+  border-top: 2px solid var(--text-primary);
+  margin-top: var(--space-sm);
+  padding-top: var(--space-md);
+}
+
+.totals-row.total span {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* ===== Notes & Terms ===== */
+.invoice-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--border-light);
+}
+
+/* Fixed Footer - 50/50 layout at bottom */
+.invoice-footer-fixed {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  padding-top: var(--space-lg);
+  margin-top: auto;
+  border-top: 1px solid var(--border-light);
+}
+
+.footer-section h4,
+.footer-section-box h4 {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-sm);
+}
+
+.footer-section p,
+.footer-section-box p {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ===== Editable Fields ===== */
+.editable {
+  position: relative;
+  cursor: text;
+  border-radius: 4px;
+  transition: all var(--transition-fast);
+  padding: 2px 4px;
+  margin: -2px -4px;
+}
+
+.editable:hover {
+  background: rgba(99, 102, 241, 0.08);
+}
+
+.editable:focus {
+  outline: none;
+  background: rgba(99, 102, 241, 0.12);
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.3);
+}
+
+.editable[contenteditable="true"]:empty::before {
+  content: attr(data-placeholder);
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Cell input for table */
+.cell-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+}
+
+.cell-input:focus {
+  outline: none;
+}
+
+/* ===== Delete Button ===== */
+.delete-btn {
+  opacity: 0;
+  color: var(--accent-danger);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: var(--space-xs);
+  border-radius: 4px;
+  transition: all var(--transition-fast);
+}
+
+.sortable-row:hover .delete-btn {
+  opacity: 0.6;
+}
+
+.delete-btn:hover {
+  opacity: 1 !important;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* ===== Print Styles ===== */
+@media print {
+  @page {
+    size: letter;
+    margin: 0;
+  }
+  
+  html, body {
+    background: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  
+  #root {
+    height: auto !important;
+    display: block !important;
+  }
+  
+  .app-container {
+    display: block !important;
+    height: auto !important;
+  }
+  
+  .sidebar,
+  .preview-toolbar {
+    display: none !important;
+  }
+  
+  .preview-area {
+    padding: 0 !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+  
+  .preview-canvas {
+    padding: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+  
+  .letter-page {
+    box-shadow: none !important;
+    width: 100% !important;
+    min-height: auto !important;
+    padding: 0.5in !important;
+    transform: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+  }
+  
+  .drag-handle,
+  .delete-btn,
+  .add-row-btn,
+  .remove-section-btn {
+    display: none !important;
+  }
+  
+  .removable-section {
+    position: static !important;
+  }
+  
+  .invoice-table tr:hover {
+    background: transparent !important;
+  }
+}
+
+/* ===== Sidebar Select ===== */
+.sidebar-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a0a0b0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.sidebar-select option {
+  background: var(--sidebar-bg);
+  color: #fff;
+}
+
+/* ===== Sidebar Divider ===== */
+.sidebar-divider {
+  height: 1px;
+  background: var(--sidebar-border);
+  margin: var(--space-sm) 0;
+}
+
+/* ===== Toggle List ===== */
+.toggle-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: transparent;
+  border: 1px solid var(--sidebar-border);
+  border-radius: 6px;
+  color: var(--sidebar-text-muted);
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+}
+
+.toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--sidebar-text);
+}
+
+.toggle-btn.active {
+  background: rgba(99, 102, 241, 0.15);
+  border-color: var(--accent-primary);
+  color: #fff;
+}
+
+/* ===== Tax Control ===== */
+.tax-control {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: stretch;
+}
+
+.tax-input-wrapper {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--sidebar-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.tax-input {
+  width: 60px;
+  border: none !important;
+  border-radius: 0 !important;
+  text-align: right;
+  padding-right: var(--space-xs) !important;
+}
+
+.tax-percent {
+  color: var(--sidebar-text-muted);
+  padding-right: var(--space-sm);
+  font-size: 0.875rem;
+}
+
+/* ===== Removable Sections ===== */
+.removable-section {
+  position: relative;
+}
+
+.remove-section-btn {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-danger);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0;
+  transition: all var(--transition-fast);
+  z-index: 10;
+}
+
+.removable-section:hover .remove-section-btn {
+  opacity: 1;
+}
+
+.remove-section-btn:hover {
+  transform: scale(1.1);
+  background: #dc2626;
+}
+
+/* ===== Sortable Sections ===== */
+
+/* Header Row - 70% / 30% layout */
+.header-row-grid {
+  display: flex;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-lg);
+  border-bottom: 2px solid var(--border-light);
+}
+
+.header-row-grid .sortable-section.header-large {
+  flex: 7;
+  min-width: 0;
+}
+
+.header-row-grid .sortable-section.header-small {
+  flex: 3;
+  min-width: 0;
+}
+
+/* Billing Row - Auto-resize evenly */
+.billing-row-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+
+/* Legacy container - keep for compatibility */
+.sortable-sections-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+
+.sortable-section {
+  position: relative;
+}
+
+.section-drag-handle {
+  position: absolute;
+  top: 4px;
+  left: -20px;
+  width: 16px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  cursor: grab;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.sortable-section:hover .section-drag-handle {
+  opacity: 0.5;
+}
+
+.section-drag-handle:hover {
+  opacity: 1 !important;
+  color: var(--accent-primary);
+}
+
+.section-drag-handle:active {
+  cursor: grabbing;
+}
+
+/* Company Header Section */
+.company-header-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-lg);
+  border-bottom: 2px solid var(--border-light);
+}
+
+/* Invoice Meta Section */
+.invoice-meta-section {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: var(--page-bg);
+  border-radius: 8px;
+}
+
+.invoice-meta-section .invoice-title {
+  font-size: 1.5rem;
+}
+
+/* ===== Section Boxes ===== */
+.section-box {
+  padding: var(--space-md);
+  background: var(--paper-bg);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+}
+
+.section-box.company-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  border: none;
+  padding: 0;
+}
+
+.section-box.invoice-meta-box {
+  background: var(--page-bg);
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.section-box.invoice-meta-box .invoice-title {
+  font-size: 1.5rem;
+}
+
+.section-box.billing-box {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.section-box.footer-box {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.section-box.footer-box h4 {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-sm);
+}
+
+.section-box.footer-box p {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ===== Utility Classes ===== */
+.text-right { text-align: right; }
+.text-center { text-align: center; }
+.font-mono { font-family: var(--font-mono); }
+
+/* Print: Hide drag handles */
+@media print {
+  .section-drag-handle {
+    display: none !important;
+  }
+}
