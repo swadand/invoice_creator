@@ -1,6 +1,7 @@
-import { FileText, Eye, EyeOff } from 'lucide-react';
+import { FileText, Eye, EyeOff, LogOut } from 'lucide-react';
 
 export default function Sidebar({ 
+  onLogout,
   invoiceData, 
   onDataUpdate, 
   currency, 
@@ -16,6 +17,8 @@ export default function Sidebar({
   const handleChange = (field, value) => {
     onDataUpdate({ ...invoiceData, [field]: value });
   };
+  const isQuotation = invoiceData.documentType === 'quotation';
+  const documentLabel = isQuotation ? 'Quotation' : 'Invoice';
 
   return (
     <aside className="sidebar">
@@ -24,6 +27,62 @@ export default function Sidebar({
           <FileText size={20} />
         </div>
         <h1>Invoice Creator</h1>
+      </div>
+
+      <button type="button" className="btn btn-ghost" onClick={onLogout}>
+        <LogOut size={16} /> Sign out
+      </button>
+
+      <div className="sidebar-section">
+        <label htmlFor="document-type">Document Type</label>
+        <select
+          id="document-type"
+          className="sidebar-input sidebar-select"
+          value={isQuotation ? 'quotation' : 'invoice'}
+          onChange={(e) => handleChange('documentType', e.target.value)}
+        >
+          <option value="invoice">Invoice</option>
+          <option value="quotation">Quotation</option>
+        </select>
+      </div>
+
+      <div className="sidebar-section payment-controls">
+        <label htmlFor="show-balance">Balance / Partial Payment</label>
+        <label className="balance-toggle" htmlFor="show-balance">
+          <input
+            id="show-balance"
+            type="checkbox"
+            checked={Boolean(invoiceData.showBalance)}
+            disabled={isQuotation}
+            onChange={(e) => handleChange('showBalance', e.target.checked)}
+          />
+          Show Balance Due
+        </label>
+        {isQuotation ? (
+          <p className="sidebar-help">Select Invoice to record payments and show the balance.</p>
+        ) : (
+          <>
+            <label htmlFor="amount-paid">Amount Paid ({currency.symbol})</label>
+            <input
+              id="amount-paid"
+              type="number"
+              className="sidebar-input"
+              min="0"
+              step="0.01"
+              value={invoiceData.amountPaid ?? ''}
+              placeholder="0.00"
+              onChange={(e) => {
+                const value = e.target.value;
+                onDataUpdate({
+                  ...invoiceData,
+                  showBalance: true,
+                  amountPaid: value === '' ? '' : String(Math.max(0, Number(value) || 0)),
+                });
+              }}
+            />
+            <p className="sidebar-help">Enter a payment to show the remaining balance on the invoice.</p>
+          </>
+        )}
       </div>
 
       <div className="sidebar-section">
@@ -73,18 +132,7 @@ export default function Sidebar({
       </div>
 
       <div className="sidebar-section">
-        <label>Company Name</label>
-        <input
-          type="text"
-          className="sidebar-input"
-          value={invoiceData.companyName}
-          onChange={(e) => handleChange('companyName', e.target.value)}
-          placeholder="Your Company"
-        />
-      </div>
-
-      <div className="sidebar-section">
-        <label>Invoice Number</label>
+        <label>{documentLabel} Number</label>
         <input
           type="text"
           className="sidebar-input"
@@ -95,7 +143,7 @@ export default function Sidebar({
       </div>
 
       <div className="sidebar-section">
-        <label>Invoice Date</label>
+        <label>{documentLabel} Date</label>
         <input
           type="date"
           className="sidebar-input"
@@ -105,7 +153,7 @@ export default function Sidebar({
       </div>
 
       <div className="sidebar-section">
-        <label>Due Date</label>
+        <label>{isQuotation ? 'Valid Until' : 'Due Date'}</label>
         <input
           type="date"
           className="sidebar-input"
@@ -121,14 +169,15 @@ export default function Sidebar({
         <div className="toggle-list">
           {[
             { key: 'header', label: 'Company Header' },
-            { key: 'invoiceMeta', label: 'Invoice Details' },
-            { key: 'invoiceNumber', label: '↳ Invoice Number' },
-            { key: 'dueDate', label: '↳ Due Date' },
+            { key: 'invoiceMeta', label: `${documentLabel} Details` },
+            { key: 'invoiceNumber', label: `↳ ${documentLabel} Number` },
+            { key: 'dueDate', label: isQuotation ? '↳ Valid Until' : '↳ Due Date' },
             { key: 'billFor', label: 'Bill For' },
             { key: 'billTo', label: 'Bill To' },
             { key: 'shipTo', label: 'Ship To' },
             { key: 'table', label: 'Items Table' },
             { key: 'notes', label: 'Notes' },
+            { key: 'paymentInfo', label: 'Payment Information' },
             { key: 'terms', label: 'Terms' },
           ].map(section => (
             <button

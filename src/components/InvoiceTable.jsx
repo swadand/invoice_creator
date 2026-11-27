@@ -14,8 +14,9 @@ import {
 } from '@dnd-kit/sortable';
 import { Plus, X } from 'lucide-react';
 import SortableRow from './SortableRow';
+import { calculateTotals } from '../utils/totals';
 
-export default function InvoiceTable({ items, setItems, currency, showTax, taxRate, onRemove }) {
+export default function InvoiceTable({ items, setItems, currency, showTax, taxRate, onRemove, documentType, showBalance, amountPaid }) {
   const sensors = useSensors(
     useSensor(PointerSensor),
     useSensor(KeyboardSensor, {
@@ -53,13 +54,8 @@ export default function InvoiceTable({ items, setItems, currency, showTax, taxRa
     setItems([...items, newItem]);
   };
 
-  const subtotal = items.reduce((sum, item) => {
-    return sum + (parseFloat(item.quantity) || 0) * (parseFloat(item.price) || 0);
-  }, 0);
-
-  const taxPercent = taxRate / 100;
-  const tax = showTax ? subtotal * taxPercent : 0;
-  const total = subtotal + tax;
+  const { subtotal, tax, total, paid, balance } = calculateTotals(items, showTax, taxRate, amountPaid);
+  const showPayment = documentType !== 'quotation' && showBalance;
 
   const formatCurrency = (amount) => {
     return `${currency.symbol}${amount.toFixed(2)}`;
@@ -124,6 +120,12 @@ export default function InvoiceTable({ items, setItems, currency, showTax, taxRa
             <span>Subtotal</span>
             <span className="font-mono">{formatCurrency(subtotal)}</span>
           </div>
+          {showPayment && (
+            <div className="totals-row">
+              <span>Amount Paid</span>
+              <span className="font-mono">{formatCurrency(paid)}</span>
+            </div>
+          )}
           {showTax && (
             <div className="totals-row">
               <span>Tax ({taxRate}%)</span>
@@ -131,8 +133,8 @@ export default function InvoiceTable({ items, setItems, currency, showTax, taxRa
             </div>
           )}
           <div className="totals-row total">
-            <span>Total</span>
-            <span className="font-mono">{formatCurrency(total)}</span>
+            <span>{showPayment ? 'Balance' : 'Total'}</span>
+            <span className="font-mono">{formatCurrency(showPayment ? balance : total)}</span>
           </div>
         </div>
       </div>

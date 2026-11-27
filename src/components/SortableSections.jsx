@@ -77,38 +77,6 @@ export default function SortableSections({
 
   // Section definitions
   const sectionComponents = {
-    header: visibleSections.header && (
-      <div className="section-box company-section removable-section">
-        <button 
-          className="remove-section-btn" 
-          onClick={() => onRemoveSection('header')}
-          title="Hide this section"
-        >
-          <X size={14} />
-        </button>
-        <div className="company-logo" title="Click to change logo">
-          {data.companyName?.charAt(0) || 'C'}
-        </div>
-        <div
-          className="company-name editable"
-          contentEditable
-          suppressContentEditableWarning
-          onBlur={(e) => handleChange('companyName', e.target.textContent)}
-          data-placeholder="Company Name"
-        >
-          {data.companyName}
-        </div>
-        <div
-          className="company-details editable"
-          contentEditable
-          suppressContentEditableWarning
-          onBlur={(e) => handleChange('companyAddress', e.target.textContent)}
-          data-placeholder="123 Business Street, City, State 12345"
-        >
-          {data.companyAddress}
-        </div>
-      </div>
-    ),
     invoiceMeta: visibleSections.invoiceMeta && (
       <div className="section-box invoice-meta-box removable-section">
         <button 
@@ -118,7 +86,7 @@ export default function SortableSections({
         >
           <X size={14} />
         </button>
-        <div className="invoice-title">INVOICE</div>
+        <div className="invoice-title">{data.documentType === 'quotation' ? 'QUOTATION' : 'INVOICE'}</div>
         {visibleSections.invoiceNumber && (
           <div className="invoice-number">
             # <span
@@ -143,7 +111,7 @@ export default function SortableSections({
         </div>
         {visibleSections.dueDate && (
           <div className="invoice-date">
-            Due: <span
+            {data.documentType === 'quotation' ? 'Valid until:' : 'Due:'} <span
               className="editable"
               contentEditable
               suppressContentEditableWarning
@@ -221,7 +189,7 @@ export default function SortableSections({
   };
 
   // Separate header row sections from billing sections
-  const headerRowSections = ['header', 'invoiceMeta'];
+  const headerRowSections = ['invoiceMeta'];
   const billingSections = ['billFor', 'billTo', 'shipTo'];
 
   // Get ordered sections by type
@@ -248,14 +216,14 @@ export default function SortableSections({
         items={allVisibleSections}
         strategy={rectSortingStrategy}
       >
-        {/* Header Row - Company (70%) + Invoice Meta (30%) */}
+        {/* Invoice details below the company letterhead */}
         {orderedHeaderSections.length > 0 && (
           <div className="header-row-grid">
             {orderedHeaderSections.map((sectionId) => (
               <SortableSection 
                 key={sectionId} 
                 id={sectionId}
-                className={sectionId === 'header' ? 'header-large' : 'header-small'}
+                className="header-small"
               >
                 {sectionComponents[sectionId]}
               </SortableSection>

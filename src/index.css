@@ -30,6 +30,8 @@
   --letter-width: 816px;
   --letter-height: 1056px;
   --letter-padding: 48px;
+  --letter-padding-top: 24px;
+  --letter-padding-bottom: 64px;
   
   /* Spacing */
   --space-xs: 4px;
@@ -74,6 +76,69 @@ body {
 }
 
 /* ===== Layout ===== */
+.login-screen {
+  width: 100%;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow-y: auto;
+  background: var(--sidebar-bg);
+  color: #fff;
+}
+
+.login-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(100%, 400px);
+  padding: 32px;
+  background: #181820;
+  border: 1px solid #30303d;
+  border-radius: 16px;
+}
+
+.login-icon {
+  color: #a5a7ff;
+}
+
+.login-card h1 {
+  font-size: 1.5rem;
+}
+
+.login-card p {
+  color: #b9b9c9;
+  font-size: 0.875rem;
+}
+
+.login-card label {
+  margin-top: 8px;
+  font-size: 0.875rem;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #454555;
+  background: #0f0f14;
+  color: #fff;
+  font: inherit;
+}
+
+.login-card input:focus-visible {
+  outline: 2px solid #a5a7ff;
+  outline-offset: 2px;
+}
+
+.login-card .login-error {
+  color: #fca5a5;
+}
+
+.login-card button {
+  margin-top: 12px;
+}
+
 .app-container {
   display: flex;
   width: 100%;
@@ -162,6 +227,34 @@ body {
 }
 
 /* Sidebar Inputs */
+.payment-controls {
+  padding: 12px;
+  border: 1px solid var(--accent-primary);
+  border-radius: 8px;
+  background: rgba(99, 102, 241, 0.08);
+}
+
+.sidebar-section .balance-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: #fff;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.balance-toggle input {
+  accent-color: var(--accent-primary);
+}
+
+.sidebar-help {
+  color: var(--sidebar-text);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
 .sidebar-input {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--sidebar-border);
@@ -290,17 +383,29 @@ body {
 
 /* ===== Letter Page ===== */
 .letter-page {
+  flex-shrink: 0;
   width: var(--letter-width);
   min-height: var(--letter-height);
   background: var(--paper-bg);
   box-shadow: var(--paper-shadow);
   border-radius: 4px;
-  padding: var(--letter-padding);
+  padding: var(--letter-padding-top) var(--letter-padding) var(--letter-padding-bottom);
   position: relative;
   transform-origin: top center;
 }
 
 /* ===== Invoice Header ===== */
+.invoice-letterhead {
+  margin: 0 0 var(--space-lg);
+  break-inside: avoid;
+}
+
+.invoice-letterhead img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .header-row {
   display: flex;
   justify-content: space-between;
@@ -521,13 +626,13 @@ body {
   width: 280px;
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
+  gap: 2px;
 }
 
 .totals-row {
   display: flex;
   justify-content: space-between;
-  padding: var(--space-sm) 0;
+  padding: 2px 0;
   font-size: 0.9375rem;
 }
 
@@ -538,12 +643,6 @@ body {
 .totals-row span:last-child {
   color: var(--text-primary);
   font-weight: 500;
-}
-
-.totals-row.total {
-  border-top: 2px solid var(--text-primary);
-  margin-top: var(--space-sm);
-  padding-top: var(--space-md);
 }
 
 .totals-row.total span {
@@ -588,6 +687,11 @@ body {
   line-height: 1.6;
 }
 
+.payment-information {
+  break-inside: avoid;
+  overflow-wrap: anywhere;
+}
+
 /* ===== Editable Fields ===== */
 .editable {
   position: relative;
@@ -626,6 +730,32 @@ body {
 
 .cell-input:focus {
   outline: none;
+}
+
+.item-description {
+  display: block;
+  resize: none;
+  overflow: hidden;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.item-description-print {
+  display: none;
+}
+
+@media print {
+  .item-description {
+    display: none;
+  }
+
+  .item-description-print {
+    display: block;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+  }
 }
 
 /* ===== Delete Button ===== */
@@ -697,8 +827,9 @@ body {
   .letter-page {
     box-shadow: none !important;
     width: 100% !important;
-    min-height: auto !important;
-    padding: 0.5in !important;
+    max-width: var(--letter-width) !important;
+    min-height: var(--letter-height) !important;
+    padding: var(--letter-padding-top) var(--letter-padding) var(--letter-padding-bottom) !important;
     transform: none !important;
     border-radius: 0 !important;
     margin: 0 !important;
@@ -718,6 +849,52 @@ body {
   .invoice-table tr:hover {
     background: transparent !important;
   }
+
+  .editable:hover,
+  .editable:focus {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .invoice-table tr,
+  .totals-box,
+  .invoice-footer-fixed {
+    break-inside: avoid;
+  }
+}
+
+/* PDF uses the same 720px content width and page margins as the preview. */
+.letter-page.document-output {
+  width: 720px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.document-output .item-description-print {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.document-output .editable,
+.document-output .invoice-table tr {
+  background: transparent;
+  box-shadow: none;
+}
+
+.output-error {
+  max-width: 280px;
+  color: var(--accent-danger);
+  font-size: 0.75rem;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 /* ===== Sidebar Select ===== */
@@ -841,13 +1018,11 @@ body {
 
 /* ===== Sortable Sections ===== */
 
-/* Header Row - 70% / 30% layout */
+/* Compact invoice details below the letterhead */
 .header-row-grid {
   display: flex;
   gap: var(--space-xl);
-  margin-bottom: var(--space-xl);
-  padding-bottom: var(--space-lg);
-  border-bottom: 2px solid var(--border-light);
+  margin-bottom: var(--space-md);
 }
 
 .header-row-grid .sortable-section.header-large {
@@ -953,12 +1128,20 @@ body {
   background: var(--page-bg);
   border: none;
   display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-lg);
+  padding: var(--space-sm) 12px;
 }
 
 .section-box.invoice-meta-box .invoice-title {
-  font-size: 1.5rem;
+  font-size: 1.125rem;
+}
+
+.invoice-meta-box .invoice-number,
+.invoice-meta-box .invoice-date {
+  font-size: 0.8125rem;
 }
 
 .section-box.billing-box {

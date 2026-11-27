@@ -5,8 +5,7 @@ export default function InvoiceFooter({ data, onUpdate, visibleSections, onRemov
     onUpdate({ ...data, [field]: value });
   };
 
-  // If both sections are hidden, don't render
-  if (!visibleSections.notes && !visibleSections.terms) {
+  if (!visibleSections.notes && !visibleSections.terms && !visibleSections.paymentInfo) {
     return null;
   }
 
@@ -31,6 +30,39 @@ export default function InvoiceFooter({ data, onUpdate, visibleSections, onRemov
           >
             {data.notes}
           </p>
+        </div>
+      )}
+      {visibleSections.paymentInfo && (
+        <div className="footer-section-box removable-section payment-information">
+          <button
+            className="remove-section-btn"
+            onClick={() => onRemoveSection('paymentInfo')}
+            title="Hide this section"
+          >
+            <X size={14} />
+          </button>
+          <h4>Payment Information:</h4>
+          <p>Please send payment via:</p>
+          <p><strong>Bank Transfer</strong></p>
+          {[
+            ['Bank Name', 'paymentBankName'],
+            ['Account Name', 'paymentAccountName'],
+            ['Account Number', 'paymentAccountNumber'],
+            ['IFSC', 'paymentIfsc'],
+          ].map(([label, field]) => (
+            <p key={field}>
+              <strong>{label}:</strong>{' '}
+              <span
+                className="editable"
+                contentEditable
+                suppressContentEditableWarning
+                onBlur={(e) => handleChange(field, e.target.textContent)}
+                data-placeholder={label}
+              >
+                {data[field]}
+              </span>
+            </p>
+          ))}
         </div>
       )}
       {visibleSections.terms && (

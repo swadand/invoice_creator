@@ -1,11 +1,40 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
+import { createDocumentPdf } from '../utils/documentPdf';
 import { Printer, Download, ZoomIn, ZoomOut, RotateCcw, Save, FolderOpen, RefreshCw } from 'lucide-react';
 
 export default function Toolbar({ zoom, setZoom, onSave, onLoad, onReset }) {
   const fileInputRef = useRef(null);
+  const [outputBusy, setOutputBusy] = useState(false);
+  const [outputError, setOutputError] = useState('');
 
-  const handlePrint = () => {
-    window.print();
+  const handleOutput = async (action) => {
+    document.activeElement?.blur();
+    setOutputBusy(true);
+    setOutputError('');
+    try {
+      const page = document.querySelector('.letter-page');
+      const pdf = await createDocumentPdf(page);
+      const type = page.querySelector('.invoice-title')?.textContent.toLowerCase() || 'invoice';
+      const number = page.querySelector('.invoice-number .editable')?.textContent || 'document';
+      const filename = `${type}_${number}`.replace(/[^\p{L}\p{N}_. -]/gu, '_') + '.pdf';
+      if (action === 'download') {
+        pdf.save(filename);
+      } else {
+        const { default: printJS } = await import('print-js');
+        // Print the generated PDF itself, avoiding browser webpage headers/footers.
+        printJS({
+          printable: pdf.output('datauristring').split(',')[1],
+          type: 'pdf',
+          base64: true,
+          onError: () => setOutputError('Printing failed. Export the PDF and print it from your PDF viewer.'),
+        });
+      }
+    } catch (error) {
+      console.error('Document output failed:', error);
+      setOutputError('Unable to prepare the PDF. Please try again.');
+    } finally {
+      setOutputBusy(false);
+    }
   };
 
   const handleZoomIn = () => {
@@ -66,11 +95,13 @@ export default function Toolbar({ zoom, setZoom, onSave, onLoad, onReset }) {
       </div>
       
       <div className="preview-toolbar-right">
-        <button className="btn btn-ghost" onClick={handlePrint}>
+        {outputError && <span className="output-error" role="alert">{outputError}</span>}
+        {outputBusy && <span role="status">Preparing PDF…</span>}
+        <button className="btn btn-ghost" disabled={outputBusy} onClick={() => handleOutput('print')}>
           <Printer size={16} />
           Print
         </button>
-        <button className="btn btn-primary" onClick={handlePrint}>
+        <button className="btn btn-primary" disabled={outputBusy} onClick={() => handleOutput('download')}>
           <Download size={16} />
           Export PDF
         </button>

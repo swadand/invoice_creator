@@ -1,16 +1,29 @@
-# React + Vite
+# OTM Invoice Creator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React/Vite invoice and quotation editor with PDF export, partial payments, and an OTM letterhead.
 
-Currently, two official plugins are available:
+## Login
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Enter `adminotm` in the password field. The app compares it with a Base64-encoded constant in `src/auth/AuthGate.jsx`. No username or credential setup is required. Refreshing or signing out locks the editor.
 
-## React Compiler
+Base64 is encoding, not encryption. This is a basic browser-side gate that can be bypassed; it does not enforce secure access control or encrypt locally saved invoices.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Development and deployment
 
-## Expanding the ESLint configuration
+```sh
+npm ci
+npm run dev
+npm run build
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Publish the `dist` directory to GitHub Pages. The production base path in `vite.config.js` is `/invoice_creator/`.
+
+Print and Export PDF use the same generated Letter-size PDF without browser webpage headers or footers.
+
+## Checks
+
+```sh
+node --test src/utils/totals.test.js
+npm run lint
+npm run build
+```

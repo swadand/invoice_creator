@@ -1,10 +1,11 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import Sidebar from './components/Sidebar';
 import Toolbar from './components/Toolbar';
 import LetterPage from './components/LetterPage';
 import SortableSections from './components/SortableSections';
 import InvoiceTable from './components/InvoiceTable';
 import InvoiceFooter from './components/InvoiceFooter';
+import otmLogo from './assets/otm-logo.png';
 
 // Currency options
 const CURRENCIES = [
@@ -17,6 +18,12 @@ const CURRENCIES = [
   { code: 'AUD', symbol: 'A$', name: 'Australian Dollar' },
 ];
 
+const DEFAULT_CURRENCY = CURRENCIES.find(currency => currency.code === 'INR');
+
+function formatLocalDate(date) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}
+
 // Default values
 const DEFAULT_VISIBLE_SECTIONS = {
   header: true,
@@ -28,23 +35,40 @@ const DEFAULT_VISIBLE_SECTIONS = {
   shipTo: true,
   table: true,
   notes: true,
-  terms: true,
+  terms: false,
+  paymentInfo: true,
 };
 
 const DEFAULT_SECTION_ORDER = ['header', 'invoiceMeta', 'billFor', 'billTo', 'shipTo'];
 
 const DEFAULT_INVOICE_DATA = {
+  documentType: 'invoice',
+  showBalance: false,
+  amountPaid: '',
+  paymentBankName: 'Yes Bank',
+  paymentAccountName: 'Salman Ashfaq Bhiwandiwala',
+  paymentAccountNumber: '022452000005896',
+  paymentIfsc: 'YESB0000224',
   companyName: 'Acme Corporation',
   companyAddress: '123 Business Avenue, Suite 100\nNew York, NY 10001\ncontact@acme.com',
   invoiceNumber: 'INV-2026-001',
-  invoiceDate: '2026-01-04',
-  dueDate: '2026-02-03',
   billFor: 'Project Name',
   billTo: 'John Smith\nSmith Enterprises\n456 Client Street\nLos Angeles, CA 90001',
   shipTo: 'Same as billing address',
   notes: 'Thank you for your business! We appreciate your prompt payment.',
   terms: 'Payment is due within 30 days. Late payments may incur a 1.5% monthly interest charge.',
 };
+
+function createDefaultInvoiceData() {
+  const today = new Date();
+  const dueDate = new Date(today);
+  dueDate.setDate(dueDate.getDate() + 30);
+  return {
+    ...DEFAULT_INVOICE_DATA,
+    invoiceDate: formatLocalDate(today),
+    dueDate: formatLocalDate(dueDate),
+  };
+}
 
 const DEFAULT_ITEMS = [
   { id: 'item-1', description: 'Website Design & Development', quantity: '1', price: '2500.00' },
@@ -77,34 +101,34 @@ function saveToStorage(data) {
   }
 }
 
-function App() {
+function App({ onLogout }) {
   // Load initial state from localStorage or use defaults
-  const savedData = useRef(loadFromStorage());
+  const [savedData] = useState(loadFromStorage);
   
   const [zoom, setZoom] = useState(0.85);
   const [currency, setCurrency] = useState(() => {
-    if (savedData.current?.currency) {
-      return CURRENCIES.find(c => c.code === savedData.current.currency) || CURRENCIES[0];
+    if (savedData?.currency) {
+      return CURRENCIES.find(c => c.code === savedData.currency) || DEFAULT_CURRENCY;
     }
-    return CURRENCIES[0];
+    return DEFAULT_CURRENCY;
   });
-  const [showTax, setShowTax] = useState(savedData.current?.showTax ?? true);
-  const [taxRate, setTaxRate] = useState(savedData.current?.taxRate ?? 10);
+  const [showTax, setShowTax] = useState(savedData?.showTax ?? false);
+  const [taxRate, setTaxRate] = useState(savedData?.taxRate ?? 10);
   
   const [visibleSections, setVisibleSections] = useState(
-    savedData.current?.visibleSections || DEFAULT_VISIBLE_SECTIONS
+    { ...DEFAULT_VISIBLE_SECTIONS, ...savedData?.visibleSections }
   );
 
   const [sectionOrder, setSectionOrder] = useState(
-    savedData.current?.sectionOrder || DEFAULT_SECTION_ORDER
+    savedData?.sectionOrder || DEFAULT_SECTION_ORDER
   );
   
   const [invoiceData, setInvoiceData] = useState(
-    savedData.current?.invoiceData || DEFAULT_INVOICE_DATA
+    () => ({ ...createDefaultInvoiceData(), ...savedData?.invoiceData })
   );
 
   const [items, setItems] = useState(
-    savedData.current?.items || DEFAULT_ITEMS
+    savedData?.items || DEFAULT_ITEMS
   );
 
   // Auto-save to localStorage whenever state changes
@@ -143,7 +167,7 @@ function App() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `invoice_${invoiceData.invoiceNumber || 'data'}.dat`;
+    link.download = `${invoiceData.documentType === 'quotation' ? 'quotation' : 'invoice'}_${invoiceData.invoiceNumber || 'data'}.dat`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -167,12 +191,12 @@ function App() {
         }
         if (data.showTax !== undefined) setShowTax(data.showTax);
         if (data.taxRate !== undefined) setTaxRate(data.taxRate);
-        if (data.visibleSections) setVisibleSections(data.visibleSections);
+        if (data.visibleSections) setVisibleSections({ ...DEFAULT_VISIBLE_SECTIONS, ...data.visibleSections });
         if (data.sectionOrder) setSectionOrder(data.sectionOrder);
-        if (data.invoiceData) setInvoiceData(data.invoiceData);
+        if (data.invoiceData) setInvoiceData({ ...createDefaultInvoiceData(), ...data.invoiceData });
         if (data.items) setItems(data.items);
         
-        alert('Invoice loaded successfully!');
+        alert('Document loaded successfully!');
       } catch (err) {
         alert('Failed to load file. Please ensure it is a valid invoice data file.');
         console.error('Load error:', err);
@@ -187,12 +211,12 @@ function App() {
   // Reset to defaults
   const handleReset = () => {
     if (confirm('Are you sure you want to reset all data to defaults?')) {
-      setCurrency(CURRENCIES[0]);
-      setShowTax(true);
+      setCurrency(DEFAULT_CURRENCY);
+      setShowTax(false);
       setTaxRate(10);
       setVisibleSections(DEFAULT_VISIBLE_SECTIONS);
       setSectionOrder(DEFAULT_SECTION_ORDER);
-      setInvoiceData(DEFAULT_INVOICE_DATA);
+      setInvoiceData(createDefaultInvoiceData());
       setItems(DEFAULT_ITEMS);
     }
   };
@@ -200,6 +224,7 @@ function App() {
   return (
     <div className="app-container">
       <Sidebar 
+        onLogout={onLogout}
         invoiceData={invoiceData} 
         onDataUpdate={setInvoiceData}
         currency={currency}
@@ -223,6 +248,11 @@ function App() {
         />
         
         <LetterPage zoom={zoom}>
+          {visibleSections.header && (
+            <div className="invoice-letterhead">
+              <img src={otmLogo} alt="OnTheMark Tech company letterhead" />
+            </div>
+          )}
           {/* Header & Billing Sections - Sortable */}
           <SortableSections 
             data={invoiceData} 
@@ -241,6 +271,9 @@ function App() {
               currency={currency}
               showTax={showTax}
               taxRate={taxRate}
+              documentType={invoiceData.documentType}
+              showBalance={invoiceData.showBalance}
+              amountPaid={invoiceData.amountPaid}
               onRemove={() => toggleSection('table')}
             />
           )}
