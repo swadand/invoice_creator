@@ -15,6 +15,7 @@ import {
 import { Plus, X } from 'lucide-react';
 import SortableRow from './SortableRow';
 import { calculateTotals } from '../utils/totals';
+import { formatCurrencyAmount } from '../utils/currency';
 
 export default function InvoiceTable({ items, setItems, currency, showTax, taxRate, onRemove, documentType, showBalance, amountPaid }) {
   const sensors = useSensors(
@@ -58,7 +59,7 @@ export default function InvoiceTable({ items, setItems, currency, showTax, taxRa
   const showPayment = documentType !== 'quotation' && showBalance;
 
   const formatCurrency = (amount) => {
-    return `${currency.symbol}${amount.toFixed(2)}`;
+    return formatCurrencyAmount(amount, currency);
   };
 
   return (

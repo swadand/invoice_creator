@@ -1,10 +1,12 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { GripVertical, Trash2 } from 'lucide-react';
+import { formatAmount, formatCurrencyAmount } from '../utils/currency';
 
 export default function SortableRow({ id, item, onUpdate, onDelete, currency }) {
   const descriptionRef = useRef(null);
+  const [editingPrice, setEditingPrice] = useState(false);
 
   useLayoutEffect(() => {
     const textarea = descriptionRef.current;
@@ -82,9 +84,13 @@ export default function SortableRow({ id, item, onUpdate, onDelete, currency }) 
       </td>
       <td className="align-right">
         <input
-          type="number"
+          type={editingPrice ? 'number' : 'text'}
+          inputMode="decimal"
+          aria-label="Unit price"
           className="cell-input text-right"
-          value={item.price}
+          value={editingPrice ? item.price : formatAmount(item.price, currency.code)}
+          onFocus={() => setEditingPrice(true)}
+          onBlur={() => setEditingPrice(false)}
           onChange={(e) => handleChange('price', e.target.value)}
           placeholder="0.00"
           min="0"
@@ -93,7 +99,7 @@ export default function SortableRow({ id, item, onUpdate, onDelete, currency }) 
         />
       </td>
       <td className="align-right font-mono">
-        {currency.symbol}{amount.toFixed(2)}
+        {formatCurrencyAmount(amount, currency)}
       </td>
       <td style={{ width: '40px' }}>
         <button className="delete-btn" onClick={() => onDelete(id)} title="Delete row">
