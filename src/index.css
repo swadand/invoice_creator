@@ -396,14 +396,52 @@ body {
 
 /* ===== Invoice Header ===== */
 .invoice-letterhead {
-  margin: 0 0 var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-lg);
+  margin-bottom: var(--space-md);
+  padding: 12px 0 var(--space-md);
+  border-bottom: 2px solid #7521bd;
   break-inside: avoid;
 }
 
-.invoice-letterhead img {
-  display: block;
-  width: 100%;
+.letterhead-logo {
+  position: relative;
+  width: 182px;
+  height: 64px;
+  overflow: hidden;
+}
+
+/* Trim the transparent padding in the supplied PNG for a compact letterhead. */
+.letterhead-logo img {
+  position: absolute;
+  top: -32px;
+  left: -13px;
+  width: 205px;
   height: auto;
+}
+
+.letterhead-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.letterhead-contact strong {
+  margin-bottom: 2px;
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+}
+
+.letterhead-contact a {
+  color: inherit;
+  text-decoration: none;
 }
 
 .header-row {
@@ -1125,7 +1163,7 @@ body {
 }
 
 .section-box.invoice-meta-box {
-  background: var(--page-bg);
+  background: #f7f3fa;
   border: none;
   display: flex;
   flex-direction: row;
@@ -1136,6 +1174,8 @@ body {
 }
 
 .section-box.invoice-meta-box .invoice-title {
+  margin-right: auto;
+  color: #7521bd;
   font-size: 1.125rem;
 }
 

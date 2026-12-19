@@ -30,6 +30,6 @@ export async function createDocumentPdf(source) {
     pagebreak: { mode: ['css'], avoid: ['tr', '.invoice-letterhead', '.invoice-meta-box', '.billing-box', '.totals-box', '.invoice-footer-fixed'] },
     enableLinks: false,
   }).from(clone).toPdf().get('pdf');
-  pdf.setProperties({ title: 'OTM Document', author: 'OnTheMark Tech', subject: '' });
+  pdf.setProperties({ title: 'Lysto Document', author: 'Lysto', subject: '' });
   return pdf;
 }

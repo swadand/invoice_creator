@@ -26,7 +26,7 @@ export default function Sidebar({
         <div className="logo">
           <FileText size={20} />
         </div>
-        <h1>Invoice Creator</h1>
+        <h1>Lysto Invoice Creator</h1>
       </div>
 
       <button type="button" className="btn btn-ghost" onClick={onLogout}>

@@ -1,6 +1,6 @@
-# OTM Invoice Creator
+# Lysto Invoice Creator
 
-React/Vite invoice and quotation editor with PDF export, partial payments, and an OTM letterhead.
+React/Vite invoice and quotation editor with PDF export, partial payments, and a Lysto letterhead.
 
 ## Login
 

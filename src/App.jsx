@@ -5,7 +5,7 @@ import LetterPage from './components/LetterPage';
 import SortableSections from './components/SortableSections';
 import InvoiceTable from './components/InvoiceTable';
 import InvoiceFooter from './components/InvoiceFooter';
-import otmLogo from './assets/otm-logo.png';
+import lystoLogo from './assets/lysto-logo.png';
 
 // Currency options
 const CURRENCIES = [
@@ -41,16 +41,27 @@ const DEFAULT_VISIBLE_SECTIONS = {
 
 const DEFAULT_SECTION_ORDER = ['header', 'invoiceMeta', 'billFor', 'billTo', 'shipTo'];
 
-const DEFAULT_INVOICE_DATA = {
-  documentType: 'invoice',
-  showBalance: false,
-  amountPaid: '',
+const DEFAULT_PAYMENT_DETAILS = {
+  paymentAccountName: 'Lysto LLP',
+  paymentAccountNumber: '502000000114540',
+  paymentIfsc: 'BACB0000018',
+  paymentBankName: 'Bassein Catholic Co-operative Bank',
+};
+
+const PREVIOUS_PAYMENT_DEFAULTS = {
   paymentBankName: 'Yes Bank',
   paymentAccountName: 'Salman Ashfaq Bhiwandiwala',
   paymentAccountNumber: '022452000005896',
   paymentIfsc: 'YESB0000224',
-  companyName: 'Acme Corporation',
-  companyAddress: '123 Business Avenue, Suite 100\nNew York, NY 10001\ncontact@acme.com',
+};
+
+const DEFAULT_INVOICE_DATA = {
+  documentType: 'invoice',
+  showBalance: false,
+  amountPaid: '',
+  ...DEFAULT_PAYMENT_DETAILS,
+  companyName: 'Lysto',
+  companyAddress: '',
   invoiceNumber: 'INV-2026-001',
   billFor: 'Project Name',
   billTo: 'John Smith\nSmith Enterprises\n456 Client Street\nLos Angeles, CA 90001',
@@ -68,6 +79,13 @@ function createDefaultInvoiceData() {
     invoiceDate: formatLocalDate(today),
     dueDate: formatLocalDate(dueDate),
   };
+}
+
+function restoreInvoiceData(savedInvoice) {
+  const invoice = { ...createDefaultInvoiceData(), ...savedInvoice };
+  const usesPreviousDefaults = Object.entries(PREVIOUS_PAYMENT_DEFAULTS)
+    .every(([field, value]) => invoice[field] === value);
+  return usesPreviousDefaults ? { ...invoice, ...DEFAULT_PAYMENT_DETAILS } : invoice;
 }
 
 const DEFAULT_ITEMS = [
@@ -124,7 +142,7 @@ function App({ onLogout }) {
   );
   
   const [invoiceData, setInvoiceData] = useState(
-    () => ({ ...createDefaultInvoiceData(), ...savedData?.invoiceData })
+    () => restoreInvoiceData(savedData?.invoiceData)
   );
 
   const [items, setItems] = useState(
@@ -193,7 +211,7 @@ function App({ onLogout }) {
         if (data.taxRate !== undefined) setTaxRate(data.taxRate);
         if (data.visibleSections) setVisibleSections({ ...DEFAULT_VISIBLE_SECTIONS, ...data.visibleSections });
         if (data.sectionOrder) setSectionOrder(data.sectionOrder);
-        if (data.invoiceData) setInvoiceData({ ...createDefaultInvoiceData(), ...data.invoiceData });
+        if (data.invoiceData) setInvoiceData(restoreInvoiceData(data.invoiceData));
         if (data.items) setItems(data.items);
         
         alert('Document loaded successfully!');
@@ -249,9 +267,16 @@ function App({ onLogout }) {
         
         <LetterPage zoom={zoom}>
           {visibleSections.header && (
-            <div className="invoice-letterhead">
-              <img src={otmLogo} alt="OnTheMark Tech company letterhead" />
-            </div>
+            <header className="invoice-letterhead">
+              <div className="letterhead-logo">
+                <img src={lystoLogo} alt="Lysto" />
+              </div>
+              <div className="letterhead-contact">
+                <strong>Lysto LLP</strong>
+                <a href="tel:+918369877560">83698 77560</a>
+                <a href="mailto:info@lysto.in">info@lysto.in</a>
+              </div>
+            </header>
           )}
           {/* Header & Billing Sections - Sortable */}
           <SortableSections 

@@ -38,7 +38,7 @@ export default function AuthGate() {
     <main className="login-screen">
       <form className="login-card" onSubmit={handleLogin}>
         <div className="login-icon"><LockKeyhole size={26} /></div>
-        <h1>OTM Invoice Creator</h1>
+        <h1>Lysto Invoice Creator</h1>
         <p>Sign in to create invoices and quotations.</p>
         <label htmlFor="login-password">Password</label>
         <input id="login-password" name="password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required />

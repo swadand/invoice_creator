@@ -45,10 +45,10 @@ export default function InvoiceFooter({ data, onUpdate, visibleSections, onRemov
           <p>Please send payment via:</p>
           <p><strong>Bank Transfer</strong></p>
           {[
-            ['Bank Name', 'paymentBankName'],
             ['Account Name', 'paymentAccountName'],
             ['Account Number', 'paymentAccountNumber'],
-            ['IFSC', 'paymentIfsc'],
+            ['IFSC Code', 'paymentIfsc'],
+            ['Bank Name', 'paymentBankName'],
           ].map(([label, field]) => (
             <p key={field}>
               <strong>{label}:</strong>{' '}
